@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Amplop Cute · Transisi Pembukaan</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 10%, #ffeaf4, #ffd9ec 40%, #f7c8e0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Quicksand', 'Segoe UI', 'Poppins', system-ui, sans-serif;
+      padding: 16px;
+      margin: 0;
+      overflow: hidden;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.8s ease;
+    }
+
+    /* ===== BACKGROUND DEKORASI LUCU (bintang, hati, awan) ===== */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-decor span {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.55;
+      animation: floatAround 8s ease-in-out infinite;
+      filter: drop-shadow(0 2px 3px rgba(255, 150, 190, 0.4));
+    }
+
+    @keyframes floatAround {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-18px) rotate(10deg) scale(1.1); }
+    }
+
+    /* ===== WRAPPER AMPLOP ===== */
+    .envelope-wrapper {
+      position: relative;
+      width: min(88vw, 380px);
+      aspect-ratio: 1.42 / 1;
+      perspective: 1500px;
+      cursor: pointer;
+      filter: drop-shadow(0 20px 35px rgba(240, 130, 170, 0.35))
+              drop-shadow(0 0 25px rgba(255, 190, 220, 0.7));
+      transition: transform 0.25s ease, opacity 0.6s ease, filter 0.4s ease;
+      animation: floatEnvelope 4.5s ease-in-out infinite;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      z-index: 5;
+    }
+
+    .envelope-wrapper:hover {
+      filter: drop-shadow(0 22px 40px rgba(240, 130, 170, 0.5))
+              drop-shadow(0 0 35px rgba(255, 200, 230, 0.9));
+    }
+
+    .envelope-wrapper:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes floatEnvelope {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(-1deg); }
+    }
+
+    /* ===== BADAN AMPLOP (pastel pink cute) ===== */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #ffe0ef, #ffc6e0 55%, #ffb3d1);
+      border-radius: 22px;
+      box-shadow: inset 0 3px 10px rgba(255, 255, 255, 0.9),
+                  inset 0 -5px 12px rgba(220, 120, 160, 0.25),
+                  0 14px 22px -10px rgba(200, 100, 150, 0.4);
+      border: 2px solid rgba(255, 240, 248, 0.9);
+      z-index: 1;
+    }
+
+    /* Kantong bawah dengan pattern hati */
+    .envelope-back::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 72%;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(255, 190, 220, 0.5) 0%, transparent 10%),
+        radial-gradient(circle at 80% 70%, rgba(255, 180, 215, 0.5) 0%, transparent 8%),
+        linear-gradient(145deg, #ffd1e6, #ffb8d6);
+      clip-path: polygon(0% 100%, 100% 100%, 100% 28%, 50% 0%, 0% 28%);
+      border-radius: 0 0 22px 22px;
+      box-shadow: inset 0 -6px 14px rgba(220, 120, 170, 0.22);
+      z-index: 1;
+    }
+
+    /* ===== LIPATAN ATAS (flap) ===== */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      background: linear-gradient(135deg, #ffeaf4, #ffd0e6 60%, #ffc0dc);
+      clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+      border-radius: 22px 22px 0 0;
+      transform-origin: top center;
+      transition: transform 1s cubic-bezier(0.34, 1.25, 0.64, 1), opacity 0.6s ease;
+      z-index: 6;
+      box-shadow: 0 6px 16px rgba(230, 120, 170, 0.3);
+      will-change: transform;
+    }
+
+    /* Ornamen pita lucu di ujung flap */
+    .flap-ornament {
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 52px;
+      height: 52px;
+      background: radial-gradient(circle at 32% 28%, #ffd6e8, #ff9ec8 70%, #f77fb0);
+      border-radius: 50%;
+      box-shadow: 0 5px 14px rgba(230, 100, 150, 0.45),
+                  inset 0 3px 6px rgba(255, 255, 255, 0.85),
+                  inset 0 -3px 6px rgba(200, 80, 130, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 7;
+      border: 3px solid #fff0f7;
+      transition: all 1s cubic-bezier(0.34, 1.25, 0.64, 1);
+      font-size: 24px;
+      line-height: 1;
+      animation: ornamentPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes ornamentPulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.08); }
+    }
+
+    .flap-ornament::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 180, 220, 0.8);
+      animation: spinSlow 12s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== SURAT DI DALAM ===== */
+    .letter {
+      position: absolute;
+      top: 16%;
+      left: 9%;
+      width: 82%;
+      height: 70%;
+      background: linear-gradient(160deg, #fffdfb, #fff5fa 60%, #ffeef7);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(220, 130, 170, 0.3);
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(30px) scale(0.9);
+      transition: opacity 0.7s ease 0.2s, transform 0.85s cubic-bezier(0.23, 1, 0.32, 1) 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+      border: 2px solid #ffe2f0;
+      pointer-events: none;
+      text-align: center;
+      color: #a1597e;
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    /* pattern titik-titik di surat */
+    .letter::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 190, 220, 0.5) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    .letter h2 {
+      font-size: clamp(1.2rem, 5vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #e879a8;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 0 #fff5fa;
+    }
+
+    .letter p {
+      font-size: clamp(0.8rem, 3.2vw, 1rem);
+      color: #b47a99;
+      font-weight: 500;
+      max-width: 90%;
+      line-height: 1.5;
+    }
+
+    .letter .heart {
+      font-size: 2rem;
+      margin-top: 10px;
+      color: #ff8fbc;
+      animation: heartBeat 1.6s infinite;
+      filter: drop-shadow(0 2px 4px rgba(255, 120, 170, 0.4));
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    /* ===== STATE OPEN ===== */
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      opacity: 0.85;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .envelope-wrapper.open .flap-ornament {
+      transform: translateX(-50%) translateY(32px) rotate(15deg) scale(0.8);
+      opacity: 0;
+      transition: all 0.75s ease;
+      animation: none;
+    }
+
+    .envelope-wrapper.open .letter {
+      opacity: 1;
+      transform: translateY(-14px) scale(1);
+    }
+
+    /* ===== PETUNJUK TAP ===== */
+    .tap-hint {
+      position: absolute;
+      bottom: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.85rem;
+      color: #c96c9a;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      background: rgba(255, 240, 248, 0.85);
+      padding: 7px 20px;
+      border-radius: 40px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 14px rgba(230, 130, 180, 0.3);
+      transition: opacity 0.4s;
+      z-index: 10;
+      border: 1px solid rgba(255, 210, 235, 0.9);
+      animation: hintBounce 1.8s infinite;
+    }
+
+    @keyframes hintBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-4px); }
+    }
+
+    .envelope-wrapper.open .tap-hint {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ===== EFEK LUCU DI SEKITAR AMPLOP ===== */
+    .cute-effects {
+      position: absolute;
+      inset: -70px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Bintang berkelip */
+    .sparkle {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: twinkle 2s infinite ease-in-out;
+      filter: drop-shadow(0 0 6px #ffc0dd);
+      opacity: 0.9;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.4; }
+      50% { transform: scale(1.2) rotate(20deg); opacity: 1; }
+    }
+
+    /* Hati mengambang */
+    .floating-heart {
+      position: absolute;
+      font-size: 1.2rem;
+      animation: heartFloat 5s infinite ease-in-out;
+      opacity: 0.85;
+      filter: drop-shadow(0 3px 5px rgba(255, 130, 170, 0.4));
+    }
+
+    @keyframes heartFloat {
+      0% { transform: translateY(0) scale(0.9); opacity: 0.4; }
+      40% { transform: translateY(-22px) scale(1.15); opacity: 1; }
+      80% { transform: translateY(-38px) scale(0.95); opacity: 0.7; }
+      100% { transform: translateY(-48px) scale(0.8); opacity: 0; }
+    }
+
+    /* Balon / bubble lucu */
+    .bubble {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #ffc2e0);
+      box-shadow: 0 0 8px rgba(255, 160, 200, 0.7);
+      animation: bubbleUp 6s infinite ease-in;
+      opacity: 0.6;
+    }
+
+    @keyframes bubbleUp {
+      0% { transform: translateY(20px) scale(0.6); opacity: 0; }
+      30% { opacity: 0.7; }
+      100% { transform: translateY(-100px) scale(1.1); opacity: 0; }
+    }
+
+    /* Bunga kecil berputar */
+    .flower {
+      position: absolute;
+      font-size: 1.2rem;
+      animation: flowerSpin 7s infinite linear;
+      opacity: 0.8;
+    }
+
+    @keyframes flowerSpin {
+      from { transform: rotate(0deg) translateX(6px) rotate(0deg); }
+      to { transform: rotate(360deg) translateX(6px) rotate(-360deg); }
+    }
+
+    /* ===== KONTEN INTI WEB ===== */
+    .main-content {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, #fff6fb, #ffe4f1 50%, #ffd3e7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease 0.2s;
+      z-index: 100;
+      font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+      color: #8a4f6e;
+      box-shadow: inset 0 0 100px rgba(255, 180, 215, 0.4);
+      overflow: auto;
+      visibility: hidden;
+    }
+
+    .main-content.visible {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* dekorasi di konten utama */
+    .main-content::before {
+      content: '🌸 ✨ 💖 ✨ 🌸';
+      position: absolute;
+      top: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.6rem;
+      letter-spacing: 10px;
+      opacity: 0.6;
+      animation: floatAround 5s infinite;
+    }
+
+    .main-content h1 {
+      font-size: clamp(2rem, 8vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #ff8fbc, #e06fa4, #c95a90);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 3px 6px rgba(255, 150, 190, 0.3));
+    }
+
+    .main-content .subtitle {
+      font-size: clamp(1rem, 4vw, 1.25rem);
+      color: #a86888;
+      max-width: 520px;
+      line-height: 1.7;
+      font-weight: 500;
+      background: rgba(255, 250, 253, 0.7);
+      padding: 18px 22px;
+      border-radius: 24px;
+      border: 2px dashed #ffc0dc;
+      box-shadow: 0 10px 25px -12px #e69ab8;
+      margin-top: 8px;
+    }
+
+    /* Fitur inti web: card menu / tombol */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 34px;
+      max-width: 600px;
+      text-decoration: none;
+    }
+
+    .feature-card {
+      background: linear-gradient(145deg, #fffafd, #ffeaf4);
+      border: 2px solid #ffd0e4;
+      border-radius: 20px;
+      padding: 18px 20px;
+      min-width: 130px;
+      flex: 1 1 120px;
+      max-width: 170px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 18px -10px #d989ad;
+      color: #8a4f6e;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    button{ background: transparent;}
+
+    .feature-card .icon a  {
+      font-size: 1.8rem;
+      filter: drop-shadow(0 2px 3px rgba(255, 150, 190, 0.4));
+      text-decoration: none;
+      background: transparent;
+
+    }
+
+    .feature-card:hover,
+    .feature-card:active {
+      transform: translateY(-4px) scale(1.03);
+      background: linear-gradient(145deg, #fff5fa, #ffe0ee);
+      box-shadow: 0 12px 22px -8px #d989ad;
+      border-color: #ffb0d4;
+    }
+    a{
+      text-decoration: none;
+    }
+
+    .btn-close {
+      margin-top: 40px;
+      background: linear-gradient(135deg, #ffb0d0, #ff90bc);
+      border: none;
+      padding: 12px 32px;
+      border-radius: 40px;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -10px #e06fa4, inset 0 -3px 0 rgba(180, 70, 120, 0.2);
+      transition: all 0.2s;
+      font-size: 1rem;
+      border: 2px solid #fff0f7;
+      font-family: inherit;
+    }
+
+    .btn-close:active {
+      transform: scale(0.95);
+      background: linear-gradient(135deg, #ff9ec8, #f07fb0);
+    }
+
+    /* ===== UTIL ===== */
+    .envelope-wrapper.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0s 0.5s;
+    }
+
+    .no-scroll {
+      overflow: hidden;
+    }
+
+    /* Responsif tambahan untuk HP kecil */
+    @media (max-width: 360px) {
+      .envelope-wrapper {
+        width: 94vw;
+      }
+      .tap-hint {
+        font-size: 0.75rem;
+        padding: 6px 14px;
+        bottom: -38px;
+      }
+      .feature-card {
+        padding: 14px 10px;
+        font-size: 0.85rem;
+        min-width: 100px;
+      }
+    }
+  </style>
+</head>
+<body class="no-scroll">
+
+  <!-- Dekorasi latar belakang lucu -->
+  <div class="bg-decor">
+    <span style="top: 6%; left: 8%; animation-delay: 0s;">🌸</span>
+    <span style="top: 18%; right: 10%; animation-delay: 1.2s; font-size: 1.8rem;">⭐</span>
+    <span style="top: 72%; left: 6%; animation-delay: 2.4s;">💖</span>
+    <span style="bottom: 12%; right: 8%; animation-delay: 0.6s;">✨</span>
+    <span style="top: 45%; left: 4%; animation-delay: 3.2s; font-size: 1.1rem;">🌷</span>
+    <span style="top: 32%; right: 5%; animation-delay: 1.8s;">🐰</span>
+    <span style="bottom: 24%; left: 14%; animation-delay: 2.8s; font-size: 1rem;">☁️</span>
+    <span style="top: 60%; right: 16%; animation-delay: 0.9s;">🎀</span>
+  </div>
+
+  <!-- ===== AMPLOP ===== -->
+  <div class="envelope-wrapper" id="envelopeWrapper" role="button" aria-label="Buka amplop" tabindex="0">
+    <div class="envelope-back"></div>
+
+    <!-- Surat di dalam -->
+    <div class="letter">
+      <h2>Haii azizah 💌</h2>
+      <p>ada kejutan kecil<br>khusus buat kamu</p>
+      <div class="heart">💗</div>
+    </div>
+
+    <!-- Lipatan atas -->
+    <div class="envelope-flap">
+      <div class="flap-ornament">🎀</div>
+    </div>
+
+    <!-- Efek lucu di sekitar amplop -->
+    <div class="cute-effects">
+      <div class="sparkle" style="top: 5%; left: 0%; animation-delay: 0s;">✨</div>
+      <div class="sparkle" style="top: 12%; right: -2%; animation-delay: 0.7s;">⭐</div>
+      <div class="sparkle" style="bottom: 20%; left: -4%; animation-delay: 1.3s;">💫</div>
+      <div class="sparkle" style="bottom: 8%; right: 2%; animation-delay: 1.9s;">✨</div>
+
+      <div class="floating-heart" style="top: -6%; left: 14%; animation-delay: 0s;">💖</div>
+      <div class="floating-heart" style="top: 2%; right: 10%; animation-delay: 1.4s;">💕</div>
+      <div class="floating-heart" style="bottom: 2%; left: 8%; animation-delay: 2.6s;">💗</div>
+      <div class="floating-heart" style="bottom: -4%; right: 16%; animation-delay: 0.8s;">💞</div>
+
+      <div class="bubble" style="top: 30%; left: -8%; animation-delay: 0s;"></div>
+      <div class="bubble" style="top: 55%; right: -8%; animation-delay: 2s;"></div>
+      <div class="bubble" style="bottom: 18%; left: -6%; animation-delay: 3.5s;"></div>
+
+      <div class="flower" style="top: -4%; right: 4%; animation-delay: 0s;">🌼</div>
+      <div class="flower" style="bottom: -2%; left: 18%; animation-delay: 2.2s;">🌸</div>
+    </div>
+
+    <!-- Petunjuk -->
+    <div class="tap-hint" id="tapHint">👆 ketuk amplopnya 👆</div>
+  </div>
+
+  <!-- ===== KONTEN INTI WEB (setelah amplop terbuka) ===== -->
+  <div class="main-content" id="mainContent">
+    <h1>Selamat Datang ✨</h1>
+    <p class="subtitle">
+      Yeayy, kamu berhasil buka amplopnya! 🎉<br>
+      Ini dia bagian inti dari website kecil kita.
+    </p>
+
+    <!-- Fitur inti web -->
+    <div class="features">
+      <div class="feature-card">
+        <span class="icon">📖</span>
+       <a href="1.html"> Cerita Kami</a>
+      </div>
+      <div class="feature-card">
+        <span class="icon">🖼️</span>
+        <a href="galeri.html"> Galeri foto</a>
+      </div>
+      <div class="feature-card">
+        <span class="icon">💌</span>
+       <a href="pesan.html"> Pesan Spesial</a>
+      </div>
+      <div class="feature-card">
+        <span class="icon">🎵</span>
+        <a href="khusus.html"> doa</a>
+        
+      </div>
+    </div>
+
+    <button class="btn-close" id="btnClose">↺ buka amplop lagi</button>
+  </div>
+
+  <script>
+    (function() {
+      const wrapper = document.getElementById('envelopeWrapper');
+      const mainContent = document.getElementById('mainContent');
+      const btnClose = document.getElementById('btnClose');
+      const tapHint = document.getElementById('tapHint');
+
+      document.body.classList.add('no-scroll');
+
+      // === BUKA AMPLOP → transisi ke konten inti ===
+      function openEnvelope() {
+        if (wrapper.classList.contains('open')) return;
+
+        // 1. animasi amplop terbuka
+        wrapper.classList.add('open');
+        tapHint.style.opacity = '0';
+
+        // 2. setelah animasi flap selesai, fade out amplop & tampilkan konten inti
+        setTimeout(() => {
+          wrapper.classList.add('hidden');
+          mainContent.classList.add('visible');
+          // optional: body bisa discroll di konten inti
+          document.body.classList.remove('no-scroll');
+        }, 1000); // sinkron dengan durasi flap (1s)
+      }
+
+      // === KEMBALI KE AMPLOP ===
+      function closeEnvelope() {
+        mainContent.classList.remove('visible');
+        document.body.classList.add('no-scroll');
+
+        setTimeout(() => {
+          wrapper.classList.remove('hidden');
+          wrapper.classList.remove('open');
+          tapHint.style.opacity = '0.9';
+        }, 500);
+      }
+
+      // Event listeners
+      wrapper.addEventListener('click', openEnvelope);
+      wrapper.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+      btnClose.addEventListener('click', closeEnvelope);
+
+      // Cegah context menu long press di amplop
+      wrapper.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      // Mencegah double tap zoom
+      let lastTouch = 0;
+      document.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTouch <= 300) e.preventDefault();
+        lastTouch = now;
+      }, { passive: false });
+
+      // Klik pada feature card (opsional: bisa diarahkan ke halaman lain)
+      document.querySelectorAll('.feature-card').forEach(card => {
+        card.addEventListener('click', () => {
+          // Placeholder: nanti bisa diganti dengan navigasi / modal
+          card.style.transform = 'scale(0.95)';
+          setTimeout(() => card.style.transform = '', 150);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

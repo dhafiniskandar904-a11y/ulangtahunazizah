@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐻💗 Pesan & Doa Spesial Buat Kamu 💗🐻</title>
+<style>
+  /* ================= RESET ================= */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    background: #fff0f7;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(255, 182, 222, 0.55) 0%, transparent 35%),
+      radial-gradient(circle at 85% 20%, rgba(255, 210, 235, 0.7) 0%, transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(255, 170, 215, 0.4) 0%, transparent 45%),
+      linear-gradient(160deg, #fff5fa 0%, #ffe4f1 45%, #ffd6ea 100%);
+    color: #6b3a52;
+    line-height: 1.85;
+    padding: 2rem 1rem 4rem;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.9) 1.5px, transparent 1.5px),
+      radial-gradient(circle, rgba(255,180,220,0.8) 1.5px, transparent 1.5px);
+    background-size: 90px 90px, 140px 140px;
+    background-position: 0 0, 45px 70px;
+    opacity: 0.5; pointer-events: none;
+    animation: twinkle 6s infinite alternate ease-in-out;
+  }
+  @keyframes twinkle { 0% { opacity: 0.3; } 100% { opacity: 0.7; } }
+
+  /* ================= KERTAS UTAMA ================= */
+  .paper {
+    max-width: 760px; margin: 0 auto; position: relative;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: 2rem; padding: 3.2rem 2.2rem 3rem;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 25px 60px -20px rgba(230, 100, 160, 0.45),
+      0 0 0 8px rgba(255, 255, 255, 0.35),
+      0 0 70px rgba(255, 150, 205, 0.35),
+      inset 0 0 60px rgba(255, 230, 245, 0.6);
+    animation: paperGlow 5s infinite alternate ease-in-out;
+  }
+  @keyframes paperGlow {
+    0%   { box-shadow: 0 25px 60px -20px rgba(230,100,160,0.4), 0 0 0 8px rgba(255,255,255,0.3), 0 0 60px rgba(255,150,205,0.3), inset 0 0 60px rgba(255,230,245,0.6); }
+    100% { box-shadow: 0 30px 70px -18px rgba(230,100,160,0.55), 0 0 0 10px rgba(255,255,255,0.45), 0 0 95px rgba(255,140,200,0.55), inset 0 0 70px rgba(255,240,250,0.8); }
+  }
+
+  /* ================= PITA + BERUANG DI ATAS ================= */
+  .ribbon {
+    position: absolute; top: -18px; left: 50%;
+    transform: translateX(-50%);
+    width: 150px; height: 40px;
+    background: linear-gradient(135deg, #ff9ecb, #ff6fae, #ff9ecb);
+    border-radius: 0 0 60px 60px;
+    box-shadow: 0 6px 20px rgba(255, 111, 174, 0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; letter-spacing: 3px; color: #fff;
+    text-shadow: 0 2px 6px rgba(180, 40, 100, 0.5);
+    animation: ribbonBob 3s infinite alternate ease-in-out;
+  }
+  @keyframes ribbonBob {
+    0% { transform: translateX(-50%) translateY(0); }
+    100% { transform: translateX(-50%) translateY(5px); }
+  }
+
+  /* 🐻 BERUANG DUDUK DI ATAS KERTAS */
+  .bear-top {
+    position: absolute;
+    top: -78px;
+    right: 28px;
+    width: 90px;
+    height: 90px;
+    z-index: 5;
+    animation: bearSway 2.6s infinite ease-in-out;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 8px 12px rgba(200, 100, 150, 0.4));
+    pointer-events: none;
+  }
+  @keyframes bearSway {
+    0%, 100% { transform: rotate(-6deg) translateY(0); }
+    50%      { transform: rotate(6deg) translateY(-6px); }
+  }
+
+  /* 🐻 BERUANG KIRI BAWAH (ngintip) */
+  .bear-peek {
+    position: absolute;
+    bottom: 20px;
+    left: -46px;
+    width: 80px;
+    height: 80px;
+    z-index: 4;
+    animation: bearPeek 3.4s infinite ease-in-out;
+    filter: drop-shadow(0 6px 10px rgba(200, 100, 150, 0.35));
+    pointer-events: none;
+    transform-origin: right bottom;
+  }
+  @keyframes bearPeek {
+    0%, 100% { transform: translateX(-6px) rotate(-8deg); }
+    50%      { transform: translateX(4px) rotate(5deg); }
+  }
+
+  /* 🐻 BERUANG GOYANG DI HEADER */
+  .bear-header {
+    font-size: 2rem;
+    display: inline-block;
+    animation: bearDance 1.8s infinite ease-in-out;
+    transform-origin: bottom center;
+  }
+  @keyframes bearDance {
+    0%, 100% { transform: rotate(-10deg) translateY(0) scale(1); }
+    25%      { transform: rotate(0deg) translateY(-6px) scale(1.08); }
+    50%      { transform: rotate(10deg) translateY(0) scale(1); }
+    75%      { transform: rotate(0deg) translateY(-6px) scale(1.08); }
+  }
+
+  /* ================= HEADER ================= */
+  .header { text-align: center; margin: 0.5rem 0 2.2rem; }
+  .header h1 {
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+    font-weight: 800; letter-spacing: 1px;
+    background: linear-gradient(135deg, #ff5fa2, #ff8ec7, #e46bb5, #ff5fa2);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+    text-shadow: 0 4px 18px rgba(255, 140, 190, 0.35);
+    margin-bottom: 0.6rem;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  .header .sub {
+    font-size: 0.9rem; letter-spacing: 2.5px;
+    text-transform: uppercase; color: #d16ba5;
+    font-weight: 500; opacity: 0.9;
+  }
+
+  .header .divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.8rem; margin-top: 1.2rem; color: #ff8ec7; font-size: 1rem;
+  }
+  .header .divider::before, .header .divider::after {
+    content: ''; height: 2px; width: 70px;
+    background: linear-gradient(90deg, transparent, #ffa8d3, transparent);
+    border-radius: 99px;
+  }
+
+  /* ================= ISI TEKS ================= */
+  .letter { font-size: 1.02rem; color: #7a4462; text-align: justify; text-justify: inter-word; }
+  .letter p { margin-bottom: 1.3rem; position: relative; padding-left: 0.2rem; }
+  .letter .lead { font-size: 1.1rem; color: #8a4a6e; }
+
+  .highlight {
+    color: #e0448f; font-weight: 700;
+    background: linear-gradient(180deg, transparent 62%, rgba(255, 175, 215, 0.65) 62%);
+    padding: 0 3px; border-radius: 4px;
+    text-shadow: 0 1px 6px rgba(255, 120, 180, 0.35);
+  }
+  .glow {
+    color: #c94a92; font-weight: 600;
+    text-shadow: 0 0 10px rgba(255, 150, 200, 0.8), 0 0 20px rgba(255, 150, 200, 0.4);
+  }
+
+  .doa {
+    display: block; margin: 0.7rem 0 0.3rem;
+    padding: 0.9rem 1.1rem; font-style: italic; color: #8f4c70;
+    background: linear-gradient(135deg, rgba(255, 225, 240, 0.9), rgba(255, 240, 248, 0.9));
+    border-left: 4px solid #ff8ec7;
+    border-radius: 0 14px 14px 0;
+    box-shadow: inset 0 0 18px rgba(255, 190, 225, 0.4), 0 4px 14px rgba(255, 150, 200, 0.15);
+    font-size: 0.97rem;
+  }
+  .doa::before { content: '🐻 '; font-style: normal; font-size: 1rem; }
+
+  .emoji { font-style: normal; display: inline-block; animation: wiggle 2.2s infinite ease-in-out; }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25%      { transform: rotate(-8deg) scale(1.08); }
+    75%      { transform: rotate(8deg) scale(1.08); }
+  }
+
+  .section-mark {
+    display: flex; justify-content: center; align-items: center;
+    gap: 0.6rem; margin: 1.4rem 0;
+    color: #ffa1cd; font-size: 1rem; letter-spacing: 3px; opacity: 0.95;
+  }
+  .section-mark span {
+    height: 1.5px; width: 55px;
+    background: linear-gradient(90deg, transparent, #ffb0d8, transparent);
+  }
+
+  /* ================= CLOSING ================= */
+  .closing { margin-top: 2.6rem; text-align: center; }
+  .closing .big-love {
+    font-size: 1.35rem; font-weight: 700; color: #d94a91;
+    text-shadow: 0 0 20px rgba(255, 140, 190, 0.6);
+    margin-bottom: 1.4rem; line-height: 1.7;
+  }
+
+  .btn-love {
+    position: relative; border: none; cursor: pointer;
+    padding: 0.95rem 2.6rem; font-family: inherit;
+    font-size: 1rem; font-weight: 700; letter-spacing: 1.5px;
+    color: #fff; border-radius: 999px;
+    background: linear-gradient(135deg, #ff7db8, #ff5fa2, #e85ca8);
+    background-size: 200% auto;
+    box-shadow:
+      0 10px 25px -5px rgba(230, 70, 140, 0.6),
+      0 0 0 4px rgba(255, 255, 255, 0.7),
+      0 0 30px rgba(255, 120, 180, 0.5);
+    transition: all 0.3s ease;
+    animation: btnPulse 2.5s infinite alternate ease-in-out;
+    text-transform: uppercase;
+  }
+  @keyframes btnPulse {
+    0%   { box-shadow: 0 10px 25px -5px rgba(230,70,140,0.55), 0 0 0 4px rgba(255,255,255,0.7), 0 0 25px rgba(255,120,180,0.4); }
+    100% { box-shadow: 0 14px 32px -5px rgba(230,70,140,0.75), 0 0 0 6px rgba(255,255,255,0.85), 0 0 45px rgba(255,120,180,0.75); }
+  }
+  .btn-love:hover { transform: translateY(-3px) scale(1.04); background-position: right center; }
+  .btn-love:active { transform: scale(0.96); }
+
+  .closing .note { margin-top: 1.5rem; font-size: 0.88rem; color: #b06a93; font-style: italic; }
+
+  /* ================= FLOATING HEART ================= */
+  .floating-heart {
+    position: fixed; pointer-events: none; z-index: 9999;
+    font-size: 1.4rem;
+    filter: drop-shadow(0 0 10px rgba(255, 120, 180, 0.8));
+    animation: heartFloat 2.2s ease-out forwards;
+  }
+  @keyframes heartFloat {
+    0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(-220px) rotate(25deg) scale(1.5); opacity: 0; }
+  }
+
+  /* ================= BEAR BURST (MUNCUL SAAT KLIK) ================= */
+  .bear-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    font-size: 2rem;
+    filter: drop-shadow(0 0 10px rgba(200, 100, 150, 0.7));
+    animation: bearPop 1.6s ease-out forwards;
+  }
+  @keyframes bearPop {
+    0%   { transform: translateY(0) scale(0.2) rotate(0deg); opacity: 0; }
+    20%  { transform: translateY(-30px) scale(1.3) rotate(-15deg); opacity: 1; }
+    60%  { transform: translateY(-120px) scale(1) rotate(10deg); opacity: 1; }
+    100% { transform: translateY(-260px) scale(0.6) rotate(-20deg); opacity: 0; }
+  }
+
+  /* ================= RESPONSIF ================= */
+  @media (max-width: 640px) {
+    body { padding: 1.5rem 0.8rem 3rem; }
+    .paper { padding: 2.8rem 1.2rem 2.5rem; border-radius: 1.5rem; }
+    .letter { font-size: 0.97rem; text-align: left; }
+    .letter .lead { font-size: 1.02rem; }
+    .doa { padding: 0.8rem 0.9rem; font-size: 0.92rem; }
+    .closing .big-love { font-size: 1.15rem; }
+    .btn-love { padding: 0.85rem 1.9rem; font-size: 0.9rem; }
+    .ribbon { width: 120px; height: 34px; font-size: 0.95rem; top: -15px; }
+    .bear-top { width: 68px; height: 68px; top: -58px; right: 12px; }
+    .bear-peek { width: 58px; height: 58px; left: -30px; bottom: 10px; }
+    .bear-header { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="paper">
+
+    <!-- 🐻 Beruang duduk manis di atas kertas -->
+    <svg class="bear-top" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <!-- telinga -->
+      <circle cx="28" cy="28" r="14" fill="#c68a5e"/>
+      <circle cx="72" cy="28" r="14" fill="#c68a5e"/>
+      <circle cx="28" cy="28" r="7" fill="#ffb6d9"/>
+      <circle cx="72" cy="28" r="7" fill="#ffb6d9"/>
+      <!-- kepala -->
+      <circle cx="50" cy="55" r="32" fill="#e0a97a"/>
+      <!-- moncong -->
+      <ellipse cx="50" cy="66" rx="16" ry="12" fill="#ffe4c4"/>
+      <!-- hidung -->
+      <ellipse cx="50" cy="61" rx="5" ry="4" fill="#5a3a2a"/>
+      <!-- mulut -->
+      <path d="M50 65 Q46 71 42 69 M50 65 Q54 71 58 69" stroke="#5a3a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- mata -->
+      <circle cx="38" cy="48" r="4.5" fill="#3b2418"/>
+      <circle cx="62" cy="48" r="4.5" fill="#3b2418"/>
+      <circle cx="39.5" cy="46.5" r="1.5" fill="#fff"/>
+      <circle cx="63.5" cy="46.5" r="1.5" fill="#fff"/>
+      <!-- pipi pink -->
+      <circle cx="30" cy="60" r="6" fill="#ff9ecb" opacity="0.6"/>
+      <circle cx="70" cy="60" r="6" fill="#ff9ecb" opacity="0.6"/>
+      <!-- tangan melambai -->
+      <ellipse cx="12" cy="70" rx="8" ry="10" fill="#c68a5e" transform="rotate(-25 12 70)"/>
+      <ellipse cx="88" cy="70" rx="8" ry="10" fill="#c68a5e" transform="rotate(25 88 70)"/>
+    </svg>
+
+    <!-- 🐻 Beruang ngintip di kiri bawah -->
+    <svg class="bear-peek" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="30" r="13" fill="#b07a52"/>
+      <circle cx="70" cy="30" r="13" fill="#b07a52"/>
+      <circle cx="30" cy="30" r="6" fill="#ffc4de"/>
+      <circle cx="70" cy="30" r="6" fill="#ffc4de"/>
+      <circle cx="50" cy="58" r="30" fill="#d9a06e"/>
+      <ellipse cx="50" cy="68" rx="15" ry="11" fill="#ffe4c4"/>
+      <ellipse cx="50" cy="63" rx="5" ry="4" fill="#5a3a2a"/>
+      <path d="M50 67 Q46 73 42 71 M50 67 Q54 73 58 71" stroke="#5a3a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="39" cy="52" r="4" fill="#3b2418"/>
+      <circle cx="61" cy="52" r="4" fill="#3b2418"/>
+      <circle cx="40" cy="50.5" r="1.3" fill="#fff"/>
+      <circle cx="62" cy="50.5" r="1.3" fill="#fff"/>
+      <circle cx="32" cy="62" r="5" fill="#ff9ecb" opacity="0.65"/>
+      <circle cx="68" cy="62" r="5" fill="#ff9ecb" opacity="0.65"/>
+    </svg>
+
+    <div class="ribbon">💗</div>
+
+    <!-- ============ HEADER ============ -->
+    <div class="header">
+      <h1>Pesan & Doa Buat Kamu</h1>
+      <div class="sub">dari hati yang paling tulus</div>
+      <div class="divider">
+        <span class="bear-header">🐻</span> 💌 <span class="bear-header">🐻</span>
+      </div>
+    </div>
+
+    <!-- ============ ISI SURAT ============ -->
+    <div class="letter">
+
+      <p class="lead">
+        Hai kamu <span class="highlight">cewek paling manis</span> yang pernah aku kenal. 
+        <span class="emoji">🌷</span> Hari ini aku mau menuliskan sesuatu yang mungkin 
+        nggak selalu bisa aku ucapkan langsung. Bukan karena nggak mampu, tapi karena 
+        kadang kata-kata terasa terlalu kecil untuk mewakili semua yang ada di hati. 
+        Jadi biarlah surat kecil ini yang bicara, pelan-pelan, satu per satu. 🐻💗
+      </p>
+
+      <div class="section-mark"><span></span>🌸🐻🌸<span></span></div>
+
+      <p>
+        <span class="highlight">Pertama-tama, aku bersyukur kamu ada.</span> 
+        Kamu itu seperti pagi hari yang hangat — nggak berisik, tapi bikin semuanya 
+        terasa lebih tenang dan lebih indah. <span class="glow">Senyummu itu lho,</span> 
+        bisa bikin hari yang paling berat jadi terasa ringan. Kamu mungkin nggak sadar, 
+        tapi caramu tertawa, caramu bicara, dan caramu peduli itu adalah hal-hal kecil 
+        yang membuat dunia ku terasa lebih indah <span class="emoji">🐻✨</span>
+      </p>
+
+      <p>
+        Aku juga mau kamu tahu, <span class="highlight">kamu nggak harus selalu kuat.</span> 
+        Boleh kok kalau hari ini kamu capek, boleh kalau kamu mau nangis, boleh kalau 
+        kamu butuh istirahat sebentar dari dunia yang kadang terlalu ramai ini. 
+        <span class="glow">Kamu berharga bukan karena seberapa produktif kamu,</span> 
+        tapi karena kamu adalah kamu — dengan segala hal manis yang ada pada dirimu. 
+        <span class="emoji">💖</span>
+      </p>
+
+      <div class="section-mark"><span></span>🌙🐻🌙<span></span></div>
+
+      <p>
+        Dan sekarang, izinkan aku menitipkan beberapa doa. <span class="highlight">Doa yang 
+        aku panjatkan diam-diam,</span> tanpa kamu tahu, setiap kali aku mengingatmu.
+      </p>
+
+      <p>
+        <span class="glow">Ya Allah,</span> jagalah dia dalam setiap langkahnya. 
+        Berikanlah dia kesehatan yang panjang, rezeki yang halal dan berkah, 
+        serta hati yang selalu tenang dalam mengingat-Mu. 
+        Jauhkanlah dia dari segala marabahaya, dari hati yang sedih, 
+        dan dari hal-hal yang bisa melukainya. 🐻🤲
+      </p>
+
+      <span class="doa">
+        "Rabbanaa aatinaa fid-dunyaa hasanah wa fil-aakhirati hasanah 
+        wa qinaa 'adzaaban naar."
+      </span>
+
+      <p>
+        <span class="highlight">Ya Allah, mudahkanlah segala urusannya.</span> 
+        Lapangkanlah hatinya, terangkanlah pikirannya, dan kuatkanlah langkahnya 
+        ketika dia merasa lelah. Kabulkanlah setiap doa yang ia panjatkan dengan 
+        penuh harap, dan gantilah setiap air mata yang jatuh dengan kebahagiaan 
+        yang berlipat ganda. <span class="glow">Aamiin Ya Rabbal 'Alamin.</span>
+      </p>
+
+      <span class="doa">
+        "Allahumma inni as'alukal 'afwa wal 'aafiyah, 
+        wal 'afwa wal 'aafiyah, wal 'afwa wal 'aafiyah."
+      </span>
+
+      <div class="section-mark"><span></span>✨🐻✨<span></span></div>
+
+      <p>
+        Kamu tahu nggak? <span class="highlight">Kamu itu seperti bintang di langit malam.</span> 
+        Nggak selalu terlihat, tapi selalu ada, dan selalu bikin gelap jadi lebih indah. 
+        Terima kasih sudah bertahan sampai hari ini. Terima kasih sudah menjadi dirimu 
+        sendiri, dengan segala keunikan dan kelembutan yang kamu punya. 
+        <span class="glow">Dunia ini lebih baik karena ada kamu di dalamnya.</span>
+        <span class="emoji">🌟🐻</span>
+      </p>
+
+      <p>
+        Kalau suatu hari nanti kamu merasa sendirian, ingatlah bahwa ada seseorang di 
+        luar sana yang selalu <span class="highlight">mendoakanmu dalam diam,</span> 
+        yang selalu berharap kamu bahagia, bahkan tanpa kamu sadari. 
+        Kamu nggak pernah benar-benar sendirian, sayang. 
+        <span class="glow">Selalu ada doa yang menemani langkahmu.</span> 🐻💕
+      </p>
+
+      <div class="section-mark"><span></span>🌷🐻🌷<span></span></div>
+
+      <p>
+        <span class="highlight">Semoga setiap impianmu</span> satu per satu menjadi nyata. 
+        Semoga kamu dikelilingi oleh orang-orang yang tulus menyayangimu, 
+        yang menghargai kamu apa adanya, dan yang nggak pernah membuatmu meragukan 
+        harga dirimu. Semoga kamu selalu dikelilingi cinta yang hangat, 
+        seperti pelukan beruang yang nggak pernah mau melepaskan. 
+        <span class="emoji">🐻🤗</span>
+      </p>
+
+      <span class="doa">
+        "Hasbunallaahu wa ni'mal wakeel, ni'mal maulaa wa ni'man nashiir."
+      </span>
+
+      <p>
+        Dan di penghujung surat ini, aku mau kamu tahu satu hal yang paling penting: 
+        <span class="glow">kamu pantas mendapatkan semua hal baik di dunia ini.</span> 
+        Jangan pernah meragukan itu, ya. Nggak peduli apa kata dunia, nggak peduli 
+        seberapa berat hari yang kamu lewati — kamu tetap berharga, kamu tetap 
+        berharga, dan kamu tetap pantas untuk dicintai dengan tulus.
+      </p>
+
+      <p>
+        <span class="highlight">Tetap jadi dirimu sendiri ya,</span> karena versi terbaik 
+        dari dirimu adalah versi yang paling jujur dan paling bahagia. 
+        Terima kasih sudah membaca surat kecil ini sampai selesai. 
+        Semoga hari-harimu selalu dipenuhi warna pink yang lembut, 
+        seperti perasaan yang aku titipkan lewat tulisan ini. 
+        <span class="emoji">🌸🐻💗🐻🌸</span>
+      </p>
+
+    </div>
+
+    <!-- ============ PENUTUP ============ -->
+    <div class="closing">
+      <div class="big-love">
+        Untuk azizah  yg paling spesial. 🐻💗<br>
+        <span style="font-size:0.9rem; font-weight:500; color:#b06a93;">
+          — dengan doa dan sayang yang paling tulus —
+        </span>
+      </div>
+      <button class="btn-love" id="loveBtn">🐻 Aamiin & Terima Kasih 🐻</button>
+      <div class="note">*klik tombolnya, ada kejutan beruang lucu buat kamu 🌸</div>
+    </div>
+
+  </div>
+
+<script>
+  const btn = document.getElementById('loveBtn');
+  const bearEmojis = ['🐻','🧸','🐻‍❄️','🐨','🐼'];
+  const cuteEmojis = ['💗','💖','💕','🌸','💞','🌷','✨','💓','🎀','💝'];
+
+  // ===== Hati melayang dari bawah =====
+  function spawnHearts(count = 12) {
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = cuteEmojis[Math.floor(Math.random() * cuteEmojis.length)];
+        heart.style.left = (Math.random() * 92 + 4) + '%';
+        heart.style.bottom = (Math.random() * 20) + 'px';
+        heart.style.fontSize = (Math.random() * 14 + 16) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2400);
+      }, i * 90);
+    }
+  }
+
+  // ===== Hujan hati dari atas =====
+  function heartRain() {
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.textContent = cuteEmojis[Math.floor(Math.random() * cuteEmojis.length)];
+        h.style.position = 'fixed';
+        h.style.top = '-30px';
+        h.style.left = (Math.random() * 100) + '%';
+        h.style.fontSize = (Math.random() * 16 + 14) + 'px';
+        h.style.zIndex = '9999';
+        h.style.pointerEvents = 'none';
+        h.style.filter = 'drop-shadow(0 0 8px rgba(255,120,180,0.8))';
+        h.style.transition = 'transform 2.6s ease-in, opacity 2.6s ease-in';
+        document.body.appendChild(h);
+        requestAnimationFrame(() => {
+          h.style.transform = `translateY(${window.innerHeight + 80}px) rotate(${Math.random() * 360}deg)`;
+          h.style.opacity = '0';
+        });
+        setTimeout(() => h.remove(), 2800);
+      }, i * 60);
+    }
+  }
+
+  // ===== 🐻 BERUANG MELEDAK-MELEDAK LUCU DARI TOMBOL =====
+  function bearBurst(count = 8) {
+    const rect = btn.getBoundingClientRect();
+    const startX = rect.left + rect.width / 2;
+    const startY = rect.top + rect.height / 2;
+
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const bear = document.createElement('div');
+        bear.className = 'bear-burst';
+        bear.textContent = bearEmojis[Math.floor(Math.random() * bearEmojis.length)];
+        bear.style.left = (startX - 20 + (Math.random() - 0.5) * 160) + 'px';
+        bear.style.top = startY + 'px';
+        bear.style.fontSize = (Math.random() * 20 + 28) + 'px';
+        document.body.appendChild(bear);
+        setTimeout(() => bear.remove(), 1700);
+      }, i * 110);
+    }
+  }
+
+  // ===== 🐻 BERUANG BERJATUHAN DARI ATAS =====
+  function bearRain(count = 10) {
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const bear = document.createElement('div');
+        bear.textContent = bearEmojis[Math.floor(Math.random() * bearEmojis.length)];
+        bear.style.position = 'fixed';
+        bear.style.top = '-60px';
+        bear.style.left = (Math.random() * 100) + '%';
+        bear.style.fontSize = (Math.random() * 24 + 26) + 'px';
+        bear.style.zIndex = '9998';
+        bear.style.pointerEvents = 'none';
+        bear.style.filter = 'drop-shadow(0 0 12px rgba(200,100,150,0.6))';
+        bear.style.transition = 'transform 3s cubic-bezier(0.3, 0.1, 0.5, 1), opacity 3s ease-in';
+        document.body.appendChild(bear);
+
+        requestAnimationFrame(() => {
+          bear.style.transform = `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720 - 360}deg)`;
+          bear.style.opacity = '0.15';
+        });
+
+        setTimeout(() => bear.remove(), 3200);
+      }, i * 130);
+    }
+  }
+
+  // ===== KLIK TOMBOL =====
+  btn.addEventListener('click', () => {
+    btn.style.transform = 'scale(0.94)';
+    setTimeout(() => btn.style.transform = 'scale(1)', 150);
+
+    // Semua efek lucu sekaligus!
+    spawnHearts(12);    // hati dari bawah
+    heartRain();        // hujan hati dari atas
+    bearBurst(10);      // 🐻 beruang meledak lucu dari tombol
+    bearRain(8);        // 🐻 beruang jatuh dari atas
+
+    // Ubah teks tombol sementara
+    const original = btn.textContent;
+    btn.textContent = '🐻💗 Aamiin Ya Allah 💗🐻';
+    setTimeout(() => btn.textContent = original, 1800);
+
+    // Efek getar lembut pada kertas
+    const paper = document.querySelector('.paper');
+    paper.style.transition = 'transform 0.1s';
+    let shake = 0;
+    const shakeInterval = setInterval(() => {
+      const x = (Math.random() - 0.5) * 4;
+      paper.style.transform = `translateX(${x}px)`;
+      if (++shake > 8) {
+        clearInterval(shakeInterval);
+        paper.style.transform = 'translateX(0)';
+      }
+    }, 40);
+  });
+
+  // ===== Parallax super lembut =====
+  const paper = document.querySelector('.paper');
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 6;
+    const y = (e.clientY / window.innerHeight - 0.5) * 6;
+    paper.style.transform = `rotateX(${-y * 0.3}deg) rotateY(${x * 0.3}deg)`;
+    paper.style.transition = 'transform 0.15s ease-out';
+  });
+  document.addEventListener('mouseleave', () => {
+    paper.style.transform = 'rotateX(0) rotateY(0)';
+    paper.style.transition = 'transform 0.5s ease';
+  });
+
+  // ===== 🐻 Beruang muncul berkala (ambient cute) =====
+  setInterval(() => {
+    if (document.hidden) return;
+
+    // Beruang muncul dari samping kiri/kanan layar
+    const bear = document.createElement('div');
+    bear.textContent = bearEmojis[Math.floor(Math.random() * bearEmojis.length)];
+    bear.style.position = 'fixed';
+    bear.style.bottom = (Math.random() * 30 + 10) + 'px';
+    bear.style.fontSize = (Math.random() * 20 + 30) + 'px';
+    bear.style.zIndex = '9997';
+    bear.style.pointerEvents = 'none';
+    bear.style.filter = 'drop-shadow(0 0 15px rgba(255,150,200,0.8))';
+    bear.style.transition = 'transform 2.5s ease-out, opacity 2.5s ease-out';
+
+    const fromLeft = Math.random() > 0.5;
+    bear.style.left = fromLeft ? '-60px' : 'calc(100% + 10px)';
+    bear.style.transform = `rotate(${fromLeft ? '-20deg' : '20deg'}) scale(1)`;
+    document.body.appendChild(bear);
+
+    requestAnimationFrame(() => {
+      bear.style.transform = `translateX(${fromLeft ? window.innerWidth * 0.7 : -window.innerWidth * 0.7}px) rotate(${fromLeft ? '20deg' : '-20deg'}) scale(1.2)`;
+      bear.style.opacity = '0';
+    });
+
+    setTimeout(() => bear.remove(), 2800);
+  }, 4000);
+</script>
+</body>
+</html>

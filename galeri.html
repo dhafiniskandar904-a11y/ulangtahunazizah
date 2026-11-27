@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Galeri Diaa — Super Cute & Imut ✨</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Fredoka', 'Baloo 2', cursive, sans-serif;
+  }
+
+  /* ====== BACKGROUND CUTE ====== */
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffd1e8 0%, #ffe4f3 30%, #e0f0ff 60%, #f5e6ff 100%);
+    background-size: 400% 400%;
+    animation: bgShift 18s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  @keyframes bgShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* bintang, hati, awan beterbangan */
+  .bg-deco {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .bg-deco span {
+    position: absolute;
+    opacity: 0.75;
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 0 6px #ffb6c1);
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg) scale(0.6); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.9; }
+    100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+  }
+
+  /* ====== CONTAINER UTAMA ====== */
+  .gallery-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px);
+    border-radius: 50px;
+    padding: 2.2rem 1.8rem 2rem;
+    border: 4px solid #fff;
+    box-shadow:
+      0 0 0 6px #ffb6d9,
+      0 0 0 12px #ffe4f3,
+      0 0 0 18px #e0f0ff,
+      0 30px 60px rgba(255, 105, 180, 0.4),
+      0 0 80px rgba(255, 182, 217, 0.6);
+    animation: containerGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes containerGlow {
+    from { box-shadow: 0 0 0 6px #ffb6d9, 0 0 0 12px #ffe4f3, 0 0 0 18px #e0f0ff, 0 30px 60px rgba(255,105,180,0.4), 0 0 80px rgba(255,182,217,0.6); }
+    to   { box-shadow: 0 0 0 6px #ffc8e0, 0 0 0 12px #fff0f7, 0 0 0 18px #f0e6ff, 0 30px 70px rgba(255,20,147,0.5), 0 0 100px rgba(255,105,180,0.8); }
+  }
+
+  /* ====== HEADER ====== */
+  .header {
+    text-align: center;
+    margin-bottom: 1.6rem;
+    position: relative;
+  }
+
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #ff4d9d, #ff85c0, #a56bff, #4dd2ff, #ff4d9d);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rainbowText 4s linear infinite, titleBounce 2.5s ease-in-out infinite;
+    text-shadow: 0 4px 0 rgba(255, 255, 255, 0.6);
+    display: inline-block;
+  }
+
+  @keyframes rainbowText {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  @keyframes titleBounce {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-8px) rotate(1deg); }
+  }
+
+  h1 .heart-icon {
+    display: inline-block;
+    animation: heartBeat 1s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.25); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.2); }
+  }
+
+  .subhead {
+    display: inline-block;
+    margin-top: 0.3rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #b03a8c;
+    background: #fff0f7;
+    padding: 0.5rem 1.8rem;
+    border-radius: 50px;
+    border: 3px dashed #ff8fc7;
+    box-shadow: 0 6px 0 #ffc8e0;
+    letter-spacing: 0.5px;
+    animation: subWiggle 3s ease-in-out infinite;
+  }
+
+  @keyframes subWiggle {
+    0%, 100% { transform: rotate(-1deg) scale(1); }
+    50% { transform: rotate(1.5deg) scale(1.03); }
+  }
+
+  /* ====== GRID GALERI (8 foto) ====== */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.4rem;
+    margin: 2rem 0 0.5rem;
+    perspective: 1200px;
+  }
+
+  /* ====== KARTU FOTO FLIP 3D ====== */
+  .photo-card {
+    position: relative;
+    aspect-ratio: 1 / 1.15;
+    border-radius: 26px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    animation: cardFloat 3.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .photo-card:nth-child(1) { animation-delay: 0s; }
+  .photo-card:nth-child(2) { animation-delay: 0.35s; }
+  .photo-card:nth-child(3) { animation-delay: 0.7s; }
+  .photo-card:nth-child(4) { animation-delay: 1.05s; }
+  .photo-card:nth-child(5) { animation-delay: 0.2s; }
+  .photo-card:nth-child(6) { animation-delay: 0.55s; }
+  .photo-card:nth-child(7) { animation-delay: 0.9s; }
+  .photo-card:nth-child(8) { animation-delay: 1.25s; }
+
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(0.7deg); }
+  }
+
+  .photo-card:hover {
+    animation-play-state: paused;
+    transform: translateY(-10px) scale(1.04) rotate(-1deg);
+    z-index: 5;
+  }
+
+  .photo-card.flipped {
+    transform: rotateY(180deg) !important;
+    animation-play-state: paused;
+  }
+
+  .photo-card.flipped:hover {
+    transform: rotateY(180deg) scale(1.04) !important;
+  }
+
+  /* ====== SISI DEPAN & BELAKANG ====== */
+  .card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 26px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 5px solid #fff;
+    box-shadow:
+      0 9px 0 var(--shadow, #ff9ecd),
+      0 14px 24px rgba(255, 105, 180, 0.4),
+      inset 0 0 20px rgba(255, 255, 255, 0.5);
+  }
+
+  /* tema warna berbeda tiap kartu */
+  .photo-card:nth-child(1) { --accent: #ff4d9d; --shadow: #c2257a; --soft: #ffe4f3; }
+  .photo-card:nth-child(2) { --accent: #ff8c42; --shadow: #c25e1e; --soft: #ffe8d6; }
+  .photo-card:nth-child(3) { --accent: #a56bff; --shadow: #6f3cc4; --soft: #efe4ff; }
+  .photo-card:nth-child(4) { --accent: #4dd2ff; --shadow: #1f9dc4; --soft: #e0f5ff; }
+  .photo-card:nth-child(5) { --accent: #ff6b9d; --shadow: #c43a6b; --soft: #ffe0ec; }
+  .photo-card:nth-child(6) { --accent: #6dd47e; --shadow: #3a9c4a; --soft: #e0f7e6; }
+  .photo-card:nth-child(7) { --accent: #ffb84d; --shadow: #c48a1e; --soft: #fff3d6; }
+  .photo-card:nth-child(8) { --accent: #ff4d6d; --shadow: #c21e3d; --soft: #ffe0e6; }
+
+  .card-front {
+    background: #fff0f7;
+  }
+
+  .card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .photo-card:hover .card-front img {
+    transform: scale(1.09);
+  }
+
+  .front-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--accent, #ff4d9d);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 30px;
+    box-shadow: 0 3px 0 var(--shadow, #c2257a);
+    letter-spacing: 0.5px;
+    animation: badgePop 2s ease-in-out infinite;
+  }
+
+  @keyframes badgePop {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.12) rotate(3deg); }
+  }
+
+  .card-back {
+    transform: rotateY(180deg);
+    background: var(--soft, #ffe9f4);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem 0.7rem;
+    gap: 0.5rem;
+  }
+
+  .card-back::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 3px dashed var(--accent, #ff9ecd);
+    border-radius: 18px;
+    pointer-events: none;
+    animation: dashSpin 8s linear infinite;
+  }
+
+  @keyframes dashSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  .back-emoji {
+    font-size: 2.2rem;
+    animation: emojiWiggle 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 3px 4px rgba(255, 105, 180, 0.5));
+  }
+
+  @keyframes emojiWiggle {
+    0%, 100% { transform: rotate(-8deg) scale(1); }
+    50% { transform: rotate(8deg) scale(1.15); }
+  }
+
+  .back-message {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #8b2e6b;
+    line-height: 1.4;
+    text-shadow: 0 1px 0 #fff;
+    padding: 0 0.3rem;
+    z-index: 1;
+    word-break: break-word;
+  }
+
+  .back-hearts {
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    animation: heartsPulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes heartsPulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+
+  .click-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 77, 157, 0.85);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    animation: hintBlink 1.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes hintBlink {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  /* ====== EFEK HATI MELETUP SAAT KLIK ====== */
+  .burst-heart {
+    position: fixed;
+    font-size: 1.6rem;
+    pointer-events: none;
+    z-index: 9999;
+    animation: burstFly 1s ease-out forwards;
+  }
+
+  @keyframes burstFly {
+    0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot)); opacity: 0; }
+  }
+
+  .footer-note {
+    margin-top: 1.8rem;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #b03a8c;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 0 #fff;
+  }
+
+  .footer-note .bounce-emoji {
+    display: inline-block;
+    animation: footerBounce 1.5s ease-in-out infinite;
+  }
+
+  @keyframes footerBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* ====== RESPONSIF ====== */
+  @media (max-width: 900px) {
+    .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  }
+
+  @media (max-width: 650px) {
+    .gallery-container { padding: 1.5rem 1rem 1.2rem; border-radius: 36px; }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+    .back-message { font-size: 0.78rem; }
+    .back-emoji { font-size: 1.8rem; }
+    .front-badge { font-size: 0.55rem; padding: 0.25rem 0.55rem; }
+    .click-hint { font-size: 0.55rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND DECORATION -->
+<div class="bg-deco" id="bgDeco"></div>
+
+<div class="gallery-container">
+  <div class="header">
+    <h1><span class="heart-icon">💖</span> azizah nur fidyah <span class="heart-icon">💖</span></h1>
+    <div class="subhead">✨ perempuan ter cute dan imut✨</div>
+  </div>
+
+  <!-- 8 FOTO — ganti src dengan foto Diaa di sini -->
+  <div class="photo-grid" id="photoGrid">
+
+    <!-- Foto 1 -->
+    <div class="photo-card" data-message="Kamu manis banget kayak madu 🍯">
+      <div class="card-face card-front">
+        <img src="foto/photo_2026-11-08_23-49-07.jpg" alt="Diaa 1" loading="lazy">
+        <span class="front-badge">✨ cute</span>
+        <span class="click-hint">👆 klik!</span>
+      </div>
+      <div class="card-face card-back">
+        <span class="back-emoji">🍯</span>
+        <p class="back-message">Kamu manis </p>
+        <span class="back-hearts">💖 💕 💖</span>
+      </div>
+    </div>
+
+    <!-- Foto 2 -->
+    <div class="photo-card" data-message="Senyummu bikin dunia cerah ☀️">
+      <div class="card-face card-front">
+        <img src="foto/photo_2026-11-27_20-16-23 (2).jpg" alt="Diaa 2" loading="lazy">
+        <span class="front-badge">🌸 sweet</span>
+        <span class="click-hint">👆 klik!</span>
+      </div>
+      <div class="card-face card-back">
+        <span class="back-emoji">☀️</span>
+        <p class="back-message">Senyummu bikin dunia cerah ☀️</p>
+        <span class="back-hearts">💛 💖 💛</span>
+      </div>
+    </div>
+
+    <!-- Foto 3 -->
+    <div class="photo-card" data-message="Mata kamu indahnya kebangetan ✨">
+      <div class="card-face card-front">
+        <img src="foto/photo_2026-11-27_20-16-23 (3).jpg" alt="Diaa 3" loading="lazy">
+        <span class="front-badge">💫 adorable</span>
+        <span class="click-hint">👆 klik!</span>
+      </div>
+      <div class="card-face card-back">
+        <span class="back-emoji">✨</span>
+        <p class="back-message">Mata kamu indahnya kebangetan ✨</p>
+        <span class="back-hearts">🌟 💖 🌟</span>
+      </div>
+    </div>
+
+    <!-- Foto 4 -->
+    <div class="photo-card" data-message="Hatiku deg-degan tiap lihat kamu 💓">
+      <div class="card-face card-front">
+        <img src="foto/photo_2026-11-27_20-16-23 (6).jpg"Diaa 4" loading="lazy">
+        <span class="front-badge">💘 love</span>
+        <span class="click-hint">👆 klik!</span>
+      </div>
+      <div class="card-face card-back">
+        <span class="back-emoji">💓</span>
+        <p class="back-message">Hatiku deg-degan tiap lihat kamu 💓</p>
+        <span class="back-hearts">💗 💖 💗</span>
+      </div>
+    </div>
+
+    <!-- Foto 5 -->
+    <div class="photo-card" data-message="Kamu bikin hatiku lumer 🫠">
+      <div class="card-face card-front">
+        <img src="foto/photo_2026-11-27_21-23-27.jpg">
+        <span class="front-badge">🧸 soft</span>
+        <span class="click-hint">👆 klik!</span>
+      </div>
+      <div class="card-face card-back">
+        <span class="back-emoji">🫠</span>
+        <p class="back-message">Kamu bikin hatiku lumer 🫠</p>
+        <span class="back-hearts">💗 🩷 💗</span>
+      </div>
+    </div>
+
+    <!-- Foto 6 -->
+    <div class="photo-card" data-message="Diaa selalu bikin kangen 🥰">
+      <div class="card-face card-front">
+        <img src="foto/photo_2026-11-27_20-16-23 (4).jpg" alt="Diaa 6" loading="lazy">
+        <span class="front-badge">🌿 fresh</span>
+        <span class="click-hint">👆 klik!</span>
+      </div>
+      <div class="card-face card-back">
+        <span class="back-emoji">🥰</span>
+        <p class="back-message">kamu selalu bikin kangen 🥰</p>
+        <span class="back-hearts">💚 💖 💚</span>
+      </div>
+    </div>
+
+    <!-- Foto 7 -->
+    <div class="photo-card" data-message="Manisnya melebihi gula 🍬">
+      <div class="card-face card-front">
+        <img src="foto/photo_2026-11-27_20-16-23 (5).jpg" alt="Diaa 7" loading="lazy">
+        <span class="front-badge">🍭 candy</span>
+        <span class="click-hint">👆 klik!</span>
+      </div>
+      <div class="card-face card-back">
+        <span class="back-emoji">🍬</span>
+        <p class="back-message"> kamu terlalu manis🍬</p>
+        <span class="back-hearts">🧡 💖 🧡</span>
+      </div>
+    </div>
+
+    <!-- Foto 8 -->
+    <div class="photo-card" data-message="Pesonamu nggak ada lawan 💫">
+      <div class="card-face card-front">
+        <img src="foto/photo_2026-11-27_20-16-23.jpg" alt="Diaa 8" loading="lazy">
+        <span class="front-badge">💖 angel</span>
+        <span class="click-hint">👆 klik!</span>
+      </div>
+      <div class="card-face card-back">
+        <span class="back-emoji">💫</span>
+        <p class="back-message">Pesonamu nggak ada yg bisa lawan💫</p>
+        <span class="back-hearts">❤️ 💖 ❤️</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    <span class="bounce-emoji">💌</span> Klik fotonya buat lihat pesan manis di baliknya! <span class="bounce-emoji">💌</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  const bgDeco = document.getElementById('bgDeco');
+
+  /* ========== BACKGROUND DECORATION ========== */
+  const decoEmojis = ['💖', '✨', '🌸', '⭐', '💕', '🩷', '🌟', '💗', '🎀', '💫', '☁️', '🧸', '🍭', '🌈'];
+  const decoCount = 24;
+
+  for (let i = 0; i < decoCount; i++) {
+    const span = document.createElement('span');
+    span.textContent = decoEmojis[Math.floor(Math.random() * decoEmojis.length)];
+    span.style.left = Math.random() * 100 + '%';
+    span.style.fontSize = (0.8 + Math.random() * 1.6) + 'rem';
+    span.style.animationDuration = (12 + Math.random() * 18) + 's';
+    span.style.animationDelay = (Math.random() * -20) + 's';
+    bgDeco.appendChild(span);
+  }
+
+  /* ========== EFEK HATI MELETUP SAAT KLIK ========== */
+  function spawnHearts(x, y) {
+    const hearts = ['💖', '💕', '💗', '🩷', '💓', '✨', '💘', '🌸', '🧸', '🍭'];
+    for (let i = 0; i < 12; i++) {
+      const h = document.createElement('span');
+      h.className = 'burst-heart';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = x + 'px';
+      h.style.top = y + 'px';
+      const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5);
+      const dist = 60 + Math.random() * 100;
+      h.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+      h.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+      h.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+      h.style.fontSize = (0.9 + Math.random() * 1.3) + 'rem';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1050);
+    }
+  }
+
+  /* ========== FLIP KARTU SAAT DIKLIK ========== */
+  function attachCardEvents(card) {
+    card.addEventListener('click', function(e) {
+      card.classList.toggle('flipped');
+      if (card.classList.contains('flipped')) {
+        spawnHearts(e.clientX, e.clientY);
+      }
+    });
+  }
+
+  /* ========== PASANG EVENT KE SEMUA KARTU ========== */
+  document.querySelectorAll('.photo-card').forEach(card => {
+    attachCardEvents(card);
+  });
+
+  /* ========== HANDLE GAMBAR ERROR ========== */
+  document.querySelectorAll('.photo-card img').forEach(img => {
+    img.addEventListener('error', function() {
+      this.src = 'https://placecats.com/400/460?random=99';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
